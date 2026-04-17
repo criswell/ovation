@@ -6,7 +6,8 @@ class LocalSource:
         self._path = Path(data_file)
 
     def get_names(self) -> list[str]:
-        if not self._path.exists():
+        try:
+            lines = self._path.read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
             raise SystemExit(f"Data file not found: {self._path}")
-        lines = self._path.read_text(encoding="utf-8").splitlines()
         return [line.strip() for line in lines if line.strip()]
