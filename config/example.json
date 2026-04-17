@@ -1,0 +1,39 @@
+{
+  "column_width": 800,
+  "padding": 60,
+  "font": {
+    "path": "path/to/your/font.ttf",
+    "size": 48,
+    "color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 3,
+    "line_spacing": 12
+  },
+  "header": {
+    "font_size": 36,
+    "outline_color": "#000000",
+    "outline_width": 3,
+    "width": 48,
+    "height": 1440
+  },
+  "tiers": [
+    {
+      "name": "Bronze",
+      "color": "#CD7F32",
+      "source": "local",
+      "data_file": "data/example_bronze.txt"
+    },
+    {
+      "name": "Silver",
+      "color": "#C0C0C0",
+      "source": "local",
+      "data_file": "data/example_silver.txt"
+    },
+    {
+      "name": "Gold",
+      "color": "#FFD700",
+      "source": "local",
+      "data_file": "data/example_gold.txt"
+    }
+  ]
+}
