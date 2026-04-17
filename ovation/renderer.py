@@ -1,4 +1,5 @@
 from __future__ import annotations
+import warnings
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from ovation.config import Config, TierConfig
@@ -43,8 +44,17 @@ def render_patrons(tier: TierConfig, names: list[str], config: Config) -> Image.
     img = Image.new("RGBA", (config.column_width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
+    max_text_width = config.column_width - 2 * config.padding
     y = config.padding
     for name in names:
+        text_width = draw.textlength(name, font=font)
+        if text_width > max_text_width:
+            warnings.warn(
+                f"Patron name '{name}' ({text_width:.0f}px) exceeds available width "
+                f"({max_text_width}px) and will be clipped. "
+                "Increase column_width or reduce font size.",
+                stacklevel=2,
+            )
         draw.text(
             (config.padding, y),
             name,
