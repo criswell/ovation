@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 from ovation.config import Config, TierConfig
 
 
-def _load_font(font_path: str, size: int) -> ImageFont.FreeTypeFont:
+def _load_font(font_path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     try:
         return ImageFont.truetype(font_path, size)
     except OSError:
@@ -40,7 +40,7 @@ def render_patrons(tier: TierConfig, names: list[str], config: Config) -> Image.
     line_height = config.font.size + config.font.line_spacing
     height = len(names) * line_height + 2 * config.padding
 
-    img = Image.new("RGBA", (config.column_width, max(height, 2 * config.padding)), (0, 0, 0, 0))
+    img = Image.new("RGBA", (config.column_width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
     y = config.padding

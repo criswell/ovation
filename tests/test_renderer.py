@@ -78,3 +78,5 @@ def test_write_images_creates_files(tmp_path, conf, tier):
     assert patrons_path.exists()
     assert header_path.name == "bronze_header.png"
     assert patrons_path.name == "bronze_patrons.png"
+    assert header_path.stat().st_size > 0
+    assert patrons_path.stat().st_size > 0
