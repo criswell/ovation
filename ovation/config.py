@@ -41,6 +41,7 @@ class Config:
 
 
 def load(path: Path) -> Config:
+    path = Path(path)
     try:
         raw = json.loads(path.read_text())
     except FileNotFoundError:
@@ -56,7 +57,5 @@ def load(path: Path) -> Config:
             header=HeaderConfig(**raw["header"]),
             tiers=[TierConfig(**t) for t in raw["tiers"]],
         )
-    except KeyError as e:
-        raise SystemExit(f"Config missing required field: {e}")
-    except TypeError as e:
-        raise SystemExit(f"Config has invalid field: {e}")
+    except (KeyError, TypeError) as e:
+        raise SystemExit(f"Config missing or invalid field: {e}")

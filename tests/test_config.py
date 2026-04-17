@@ -70,7 +70,15 @@ def test_load_invalid_json(tmp_path):
 def test_load_missing_required_field(tmp_path):
     p = tmp_path / "bad.json"
     p.write_text(json.dumps({"column_width": 800}))
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit, match="missing or invalid field"):
+        load(p)
+
+
+def test_load_unknown_field_in_sub_object(tmp_path, valid_config_data):
+    valid_config_data["font"]["typo_key"] = "oops"
+    p = tmp_path / "bad.json"
+    p.write_text(json.dumps(valid_config_data))
+    with pytest.raises(SystemExit, match="missing or invalid field"):
         load(p)
 
 
