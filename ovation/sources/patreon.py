@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class PatreonSource:
     def __init__(self, tier_name: str) -> None:
         self._tier_name = tier_name
