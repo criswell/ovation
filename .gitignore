@@ -1,2 +1,10 @@
 .superpowers/
 output/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+*.pyc
